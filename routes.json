@@ -265,7 +265,8 @@
       "primary_visual": null,
       "supporting_visual": null,
       "cta": "Accessibility contact"
-    }
+    },
+    {"route": "/team", "page": "Team"}
   ],
   "homepage_sections": [
     {

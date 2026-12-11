@@ -22,7 +22,8 @@ const people = [
   }
 ];
 
-export function Team() {
+export function Team({ standalone = false, showPageLink = false }) {
+  const Heading = standalone ? "h1" : "h2";
   useEffect(() => {
     if (!window.location.hash.endsWith("#team")) return;
     const frame = requestAnimationFrame(() => {
@@ -36,7 +37,7 @@ export function Team() {
       <div className="portfolio-team-inner">
         <header className="portfolio-team-intro">
           <p className="portfolio-team-location">Hải Dương, Vietnam</p>
-          <h2 id="team-heading">Meet the MatchDocket team</h2>
+          <Heading className="portfolio-team-heading" id="team-heading">Meet the MatchDocket team</Heading>
           <p>Research, evidence engineering, and design for accounts payable review.</p>
         </header>
         <ul className="portfolio-team-profiles" role="list">
@@ -55,6 +56,7 @@ export function Team() {
             </li>
           ))}
         </ul>
+        {showPageLink && <p className="portfolio-team-page-link"><a href="/team/">View the Team page</a></p>}
         <p className="portfolio-team-note">Illustrative team profiles with generated portraits.</p>
       </div>
     </section>
